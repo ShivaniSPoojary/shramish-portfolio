@@ -1,0 +1,414 @@
+<!doctype html>
+
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shramish R — Portfolio</title>
+    <meta name="description" content="Minimal portfolio of Shramish R Poojary, B.E. 3rd year at AJIET." />
+
+    <style>
+      /* Design tokens */
+      :root {
+        --bg: #ffffff;
+        --fg: #0b0f14;
+        --muted: #6b7280;
+        --primary: #0ea5a4;
+        --accent: #f59e0b;
+        --card: #f5f7fa;
+        --border: #e5e7eb;
+        --radius: 14px;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+        --shadow-md: 0 6px 24px rgba(0,0,0,0.08);
+        --transition: 180ms ease;
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b0f14;
+        --fg: #e5e7eb;
+        --muted: #9aa3af;
+        --card: #0f141b;
+        --border: #1f2937;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+        --shadow-md: 0 12px 36px rgba(0,0,0,0.35);
+      }
+
+      html, body {
+        height: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.55;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1100px;
+        padding-inline: 1rem;
+        margin-inline: auto;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--primary);
+        color: #fff;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0 0 var(--radius) var(--radius);
+        transition: top var(--transition);
+        z-index: 50;
+      }
+      .skip-link:focus { top: 0; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+      }
+
+      .brand-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(130deg, var(--primary), var(--accent));
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 0.9rem;
+        margin: 0; padding: 0;
+      }
+
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        padding: 0.4rem 0.55rem;
+        border-radius: 8px;
+        transition: color var(--transition), background var(--transition);
+      }
+
+      nav a:hover { color: var(--fg); background: color-mix(in srgb, var(--card) 60%, transparent); }
+      nav a.active { color: var(--fg); background: color-mix(in srgb, var(--primary) 18%, transparent); }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--fg);
+        color: var(--bg);
+        font-weight: 600;
+        padding: 0.55rem 0.9rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform var(--transition), box-shadow var(--transition);
+        box-shadow: var(--shadow-sm);
+      }
+      .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+      .btn.secondary { background: transparent; color: var(--fg); }
+      .btn.ghost { background: color-mix(in srgb, var(--card) 50%, transparent); }
+
+      .hero {
+        padding-block: 3.5rem 2.5rem;
+      }
+      .hero-grid {
+        display: grid;
+        gap: 1.4rem;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        margin: 0.25rem 0 0.5rem 0;
+      }
+
+      .lede {
+        color: var(--muted);
+        max-width: 60ch;
+        font-size: 1.05rem;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      section {
+        padding-block: 2.25rem;
+        border-top: 1px solid var(--border);
+      }
+      section:first-of-type { border-top: none; }
+
+      .section-title {
+        font-size: 1.25rem;
+        margin: 0 0 1rem 0;
+      }
+
+      .cards { display: grid; gap: 1rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        box-shadow: var(--shadow-sm);
+        transition: transform var(--transition), box-shadow var(--transition);
+      }
+      .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tag {
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 60%, transparent);
+        color: var(--fg);
+        padding: 0.35rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding-block: 1.25rem 2.5rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      img { max-width: 100%; height: auto; }
+
+      @media (min-width: 720px) {
+        .hero-grid { grid-template-columns: 1.3fr 1fr; align-items: center; }
+        .cards { grid-template-columns: repeat(3, 1fr); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Shramish Poojary</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+              <button id="theme-toggle" class="btn secondary" aria-pressed="false">
+                <span id="theme-label">Dark</span> mode
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO SECTION WITH IMAGE -->
+      <section class="hero" id="about">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span>Available for internships</span>
+            </div>
+            <h1>Hi, I'm Shramish Poojary</h1>
+            <p class="lede">
+              B.E. 3rd year student at AJIET.
+              Passionate about building clean, user-friendly experiences.
+              CSE student with a passion for technology, innovation, and continuous learning. I aim to develop creative and efficient solutions through coding and design.
+            </p>
+            <div class="hero-cta">
+              <a class="btn" href="#projects">View Projects</a>
+              <a class="btn secondary" href="#contact">Contact Me</a>
+              <a class="btn secondary" href="resume.pdf">Download Resume</a>
+
+            </div>
+          </div>
+
+          <div class="card" style="text-align:center">
+            <img src="profile.jpg.jpg" alt="Profile photo of Shramish Poojary"
+              style="width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:1rem;box-shadow:var(--shadow-sm);" />
+            <h2 class="section-title">At a glance</h2>
+            <p><strong>AJIET</strong> — B.E., 3rd Year</p>
+            <p class="muted">Frontend • UI/UX • Web Development</p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education">
+        <div class="container">
+          <h2 class="section-title">Education</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>B.E. — A J Institute of Engineering and Technology</h3>
+              <p class="muted">3rd Year • Present</p>
+            </article>
+            <article class="card">
+              <h3>PUC</h3>
+              <p class="muted">Completed • Boscoss Pre University College PCMCs Stream</p>
+            </article>
+            <article class="card">
+              <h3>SSLC</h3>
+              <p class="muted">Completed • Holy Family English Medium School,Surathkal</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="container">
+          <h1 class="section-title">PROJECTS</h1>
+                 <h3>Safe Cab App </h3>
+               <h3> Insurance management system</h3>
+               <h3> Gatepass Management System</h3>
+          <div class="cards">
+            <article class="card">
+              <h3>Clean Portfolio Template</h3>
+              <p class="muted">I am a passionate Computer Science Engineering student in my 3rd year, driven by curiosity and a desire to create impactful digital solutions. I enjoy exploring web technologies, problem-solving, and continuously learning new skills to grow as a developer.</p>
+              <div class="hero-cta">
+                <a class="btn ghost" href="#">Live Demo</a>
+                <a class="btn secondary" href="#">Source</a>
+              </div>
+            </article>
+            <article class="card">
+              <h3>UI Components</h3>
+              <p class="muted">Reusable UI library for web interfaces.</p>
+              <div class="hero-cta">
+                <a class="btn ghost" href="#">Preview</a>
+                <a class="btn secondary" href="#">Source</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="container">
+          <h2 class="section-title">Skills</h2>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <h2 class="section-title">Contact 9845934866</h2>
+          <div class="cards">
+            <div class="card">
+              <p class="muted">Let’s talk about internships or projects
+               </p>
+              <div class="hero-cta">
+                <a class="btn" href="mailto:youremail@example.com">shramishpoojary@gmail.com</a>
+                <button class="btn secondary" id="copy-email">Copy Email</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <p><strong>Links</strong></p>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;gap:0.4rem">
+                <li><a href="https://www.linkedin.com/in/shramish-poojary-98b9502a1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" style="text-decoration:none;color:inherit">LinkedIn</a></li>
+                <li><a href="https://github.com/ShramishR" style="text-decoration:none;color:inherit">GitHub link</a></li>
+                <li><a href="resume.pdf" download style="text-decoration:none;color:inherit">Download Resume (PDF)</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <small>© <span id="year"></span> Shramish Poojary. Built with HTML, CSS & JS.</small>
+      </div>
+    </footer>
+
+    <script>
+      // Year update
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Theme toggle
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const applyTheme = mode => {
+        document.documentElement.setAttribute("data-theme", mode);
+        themeLabel.textContent = mode === "dark" ? "Light" : "Dark";
+        localStorage.setItem("portfolio-theme", mode);
+      };
+      const saved = localStorage.getItem("portfolio-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches))
+        applyTheme("dark");
+      else applyTheme("light");
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // Copy email
+      const copyBtn = document.getElementById("copy-email");
+      const email = "youremail@example.com";
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy Email"), 1400);
+        } catch {
+          alert("Copy failed: " + email);
+        }
+      });
+    </script>
+  </body>
+</html>
